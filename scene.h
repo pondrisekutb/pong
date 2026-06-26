@@ -17,7 +17,7 @@ public:
     int verticalPadding() const { return m_verticalPadding; }
     int score() const { return m_score; }
 
-    enum class Status { Playing, Won, Lost };
+    enum class Status { Playing, Won, Lost, Paused };
     QString status() const;
 
     void reset();

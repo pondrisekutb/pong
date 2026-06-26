@@ -28,6 +28,13 @@ ApplicationWindow {
         }
     }
 
+    Shortcut {
+        sequence: "Space"
+        onActivated: {
+            game.togglePause()
+        }
+    }
+
     ColumnLayout {
         anchors.centerIn: parent
         spacing: 10
@@ -57,14 +64,36 @@ ApplicationWindow {
 
             Text {
                 text: scene.status
-                color: scene.status === "Won" ? "green" : (scene.status === "Lost" ? "red" : "orange")
+                color: getStatusColor(scene.status)
                 font.pixelSize: 12
+
+                function getStatusColor(status) {
+                    switch(status) {
+                        case "Won":      return "green";
+                        case "Lost":     return "red";
+                        case "Paused":   return "blue";
+                        default:         return "orange";
+                    }
+                }
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.alignment: Qt.AlignCenter
+            spacing: 10
+            visible: scene.status !== "Won" && scene.status !== "Lost"
+
+            Text {
+                text: (scene.status === "Paused" ? "Resume" : "Pause") + " game using SPACE"
+                font.weight: 400
+                font.pixelSize: 8
             }
         }
 
         Button {
             Layout.alignment: Qt.AlignHCenter
-            visible: scene.status !== "Playing"
+            visible: scene.status !== "Playing" && scene.status !== "Paused"
             text: qsTr("Play again")
             onClicked: game.resetGame();
         }

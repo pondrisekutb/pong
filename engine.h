@@ -24,6 +24,8 @@ public:
     explicit Engine(QObject *parent = nullptr);
     virtual ~Engine() = default;
     Q_INVOKABLE void resetGame();
+    Q_INVOKABLE void togglePause();
+    bool isPaused() const;
 
 protected:
     void gameTick();

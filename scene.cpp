@@ -20,6 +20,7 @@ QString Scene::status() const
         case Status::Playing:   return "Playing";
         case Status::Won:       return "Won";
         case Status::Lost:      return "Lost";
+        case Status::Paused:    return "Paused";
         default:                return "unknown";
     }
 }

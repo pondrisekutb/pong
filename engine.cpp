@@ -15,6 +15,22 @@ Engine::Engine(QObject *parent)
     }, this);
 }
 
+void Engine::togglePause()
+{
+    // Mezi hrami (výhra/prohra)
+    if (m_scene->status() == "Won" || m_scene->status() == "Lost") {
+        return;
+    }
+
+    if (m_timer->isActive()) {
+        m_timer->stop();
+        m_scene->setStatus(Scene::Status::Paused);
+    } else {
+        m_timer->start();
+        m_scene->setStatus(Scene::Status::Playing);
+    }
+}
+
 void Engine::resetGame()
 {
     m_ball->reset();
